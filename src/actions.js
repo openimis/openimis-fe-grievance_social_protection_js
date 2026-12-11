@@ -157,14 +157,15 @@ export function resolveTicketGQL(ticket) {
 }
 
 export function createTicket(ticket, grievanceConfig, clientMutationLabel) {
+  let ticketInput = ticket;
   if (grievanceConfig?.grievanceDefaultResolutionsByCategory) {
     const resolutionTimeMap = {};
     grievanceConfig.grievanceDefaultResolutionsByCategory.forEach((item) => {
       resolutionTimeMap[item.category] = item.resolutionTime;
     });
-    ticket.resolution = resolutionTimeMap[ticket.category];
+    ticketInput = { ...ticket, resolution: resolutionTimeMap[ticket.category] };
   }
-  const mutation = formatMutation('createTicket', formatTicketGQL(ticket), clientMutationLabel);
+  const mutation = formatMutation('createTicket', formatTicketGQL(ticketInput), clientMutationLabel);
   const requestedDateTime = new Date();
   return graphql(mutation.payload, ['TICKET_MUTATION_REQ', 'TICKET_CREATE_TICKET_RESP', 'TICKET_MUTATION_ERR'], {
     clientMutationId: mutation.clientMutationId,

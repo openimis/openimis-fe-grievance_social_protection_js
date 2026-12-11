@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { Grid } from '@mui/material';
-import { injectIntl } from 'react-intl';
 import Button from '@mui/material/Button';
 import Dialog from '@mui/material/Dialog';
 import DialogActions from '@mui/material/DialogActions';
@@ -11,16 +10,12 @@ import {
   TextInput,
   useTranslations,
   useModulesManager,
+  injectIntl,
 } from '@openimis/fe-core';
-import { styled } from '@mui/material/styles';
 import { connect } from 'react-redux';
 import { bindActionCreators } from 'redux';
 import GrievantTypePicker from '../pickers/GrievantTypePicker';
 import { MODULE_NAME } from '../constants';
-
-const StyledGrievanceCommentDialog = styled('div')(({ theme }) => ({
-  '& .item': theme.paper?.item ?? {},
-}));
 
 function GrievanceCommentDialog({
   handleComment,
@@ -36,29 +31,25 @@ function GrievanceCommentDialog({
   const { formatMessage } = useTranslations(MODULE_NAME, modulesManager);
   const [benefitPlan, setBenefitPlan] = useState(null);
   return (
-    <StyledGrievanceCommentDialog>
+    <>
       <Button
         onClick={handleOpenModal}
         variant="outlined"
-        color="#DFEDEF"
-        className="button"
         disabled={disabled}
-        style={{
-          border: '0px',
-          marginTop: '6px',
-        }}
       >
         Add Comment to a Grievance
       </Button>
       <Dialog
         open={openCommentModal}
         onClose={handleOpenModal}
-        PaperProps={{
-          style: {
-            width: 1200,
-            maxWidth: 1200,
-            maxHeight: 900,
-          },
+        slotProps={{
+          paper: {
+            style: {
+              width: 1200,
+              maxWidth: 1200,
+              maxHeight: 900,
+            },
+          }
         }}
       >
         <form noValidate>
@@ -181,7 +172,7 @@ function GrievanceCommentDialog({
           </DialogActions>
         </form>
       </Dialog>
-    </StyledGrievanceCommentDialog>
+    </>
   );
 }
 
@@ -192,7 +183,6 @@ const mapStateToProps = (state) => ({
 const mapDispatchToProps = (dispatch) => bindActionCreators({
 }, dispatch);
 
-export { StyledGrievanceCommentDialog };
 export default injectIntl(
   connect(mapStateToProps, mapDispatchToProps)(GrievanceCommentDialog),
 );

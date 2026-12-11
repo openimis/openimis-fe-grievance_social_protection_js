@@ -173,8 +173,7 @@ describe('grievance social protection actions', () => {
       expect(result.payload).toContain(`${field}: "${formatGQLString(value)}"`);
     });
 
-    // Currently fails: the resolution time is written onto the caller's ticket object.
-    it.fails('leaves the ticket it was given untouched', () => {
+    it('leaves the ticket it was given untouched', () => {
       const given = ticket();
       const config = { grievanceDefaultResolutionsByCategory: [{ category: 'Payment', resolutionTime: '5,0' }] };
 
